@@ -13,7 +13,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.TextView;
 
-/** Roboto font loading and view styling for Fastfile. */
+/** Lato font loading and view styling for Fastfile. */
 public final class Fonts {
 
     private static Typeface regular;
@@ -25,7 +25,7 @@ public final class Fonts {
     public static Typeface regular(Context context) {
         if (regular == null) {
             regular = Typeface.createFromAsset(context.getApplicationContext().getAssets(),
-                    "fonts/Roboto-Regular.ttf");
+                    "fonts/Lato-Regular.ttf");
         }
         return regular;
     }
@@ -33,7 +33,7 @@ public final class Fonts {
     public static Typeface bold(Context context) {
         if (bold == null) {
             bold = Typeface.createFromAsset(context.getApplicationContext().getAssets(),
-                    "fonts/Roboto-Bold.ttf");
+                    "fonts/Lato-Bold.ttf");
         }
         return bold;
     }
@@ -71,7 +71,7 @@ public final class Fonts {
         view.setTypeface(isBold ? bold(context) : regular(context));
     }
 
-    /** Returns text with the Roboto Regular font, for framework popup menu titles. */
+    /** Returns text with the Lato Regular font, for framework popup menu titles. */
     public static CharSequence span(Context context, CharSequence text) {
         SpannableString spanned = new SpannableString(text);
         spanned.setSpan(new TypefaceSpan(regular(context)), 0, spanned.length(),
