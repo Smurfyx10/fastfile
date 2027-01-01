@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#176B5B</color>
+    <color name="accent_dark">#0F5145</color>
+    <color name="accent_light">#E3F2ED</color>
+    <color name="accent_pressed">#C9E4DB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="background">#F8FAFC</color>
+    <color name="path_bar">#F1F5F9</color>
+    <color name="text_primary">#17212B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="row_pressed">#EDF2F7</color>
+    <color name="icon_dark">#334155</color>
+    <color name="icon_disabled">#B6C2CF</color>
+    <color name="folder">#F2B441</color>
+    <color name="folder_dark">#D99A24</color>
+    <color name="danger">#B91C1C</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ic_launcher_background">#176B5B</color>
+</resources>
