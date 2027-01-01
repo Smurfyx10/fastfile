@@ -38,6 +38,6 @@
     <string name="hidden_summary">Show files and folders that start with a dot.</string>
     <string name="folders_first_title">Folders first</string>
     <string name="folders_first_summary">Keep folders at the top of every list.</string>
-    <string name="about_title">Fastfile 1.0 Revision 2</string>
+    <string name="about_title">Fastfile 1.1</string>
     <string name="about_summary">A small, fast file manager for Android 4.0 and newer. No ads. No tracking.</string>
 </resources>

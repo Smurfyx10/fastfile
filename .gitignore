@@ -5,6 +5,10 @@ local.properties
 build/
 app/build/
 dist/
+keystore.properties
+signing/
+*.jks
+*.keystore
 *.iml
 .idea/
 .DS_Store
