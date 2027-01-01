@@ -133,6 +133,7 @@ public final class MainActivity extends Activity {
         homeDir = FileUtils.normalize(external != null ? external.getAbsolutePath() : "/");
 
         setContentView(R.layout.activity_main);
+        Fonts.apply(getWindow().getDecorView());
         bindViews();
 
         boolean restored = savedInstanceState != null;
@@ -864,6 +865,7 @@ public final class MainActivity extends Activity {
                     .setCancelable(true)
                     .create();
             dialog.show();
+            Fonts.apply(dialog);
             return;
         }
 
@@ -948,7 +950,7 @@ public final class MainActivity extends Activity {
         Collections.sort(paths, String.CASE_INSENSITIVE_ORDER);
         final int count = paths.size();
         final boolean root = prefs.isRootEnabled();
-        new AlertDialog.Builder(this)
+        showDialog(new AlertDialog.Builder(this)
                 .setTitle("Delete " + count + (count == 1 ? " item?" : " items?"))
                 .setMessage("This cannot be undone.")
                 .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
@@ -957,8 +959,7 @@ public final class MainActivity extends Activity {
                         runDelete(paths, root);
                     }
                 })
-                .setNegativeButton("Cancel", null)
-                .show();
+                .setNegativeButton("Cancel", null));
     }
 
     private void runDelete(final ArrayList<String> paths, final boolean root) {
@@ -1017,16 +1018,16 @@ public final class MainActivity extends Activity {
     // ------------------------------------------------------------------ menus and dialogs
     private void showMainMenu() {
         PopupMenu popup = new PopupMenu(this, btnMore);
-        popup.getMenu().add(0, MENU_NEW_FOLDER, 0, "New folder");
-        popup.getMenu().add(0, MENU_NEW_FILE, 1, "New file");
-        popup.getMenu().add(0, MENU_SORT, 2, "Sort by");
-        popup.getMenu().add(0, MENU_SELECT_ALL, 3, "Select all");
-        popup.getMenu().add(0, MENU_GO_TO_PATH, 4, "Go to path");
+        popup.getMenu().add(0, MENU_NEW_FOLDER, 0, Fonts.span(this, "New folder"));
+        popup.getMenu().add(0, MENU_NEW_FILE, 1, Fonts.span(this, "New file"));
+        popup.getMenu().add(0, MENU_SORT, 2, Fonts.span(this, "Sort by"));
+        popup.getMenu().add(0, MENU_SELECT_ALL, 3, Fonts.span(this, "Select all"));
+        popup.getMenu().add(0, MENU_GO_TO_PATH, 4, Fonts.span(this, "Go to path"));
         if (prefs.isRootEnabled()) {
-            popup.getMenu().add(0, MENU_ROOT_FOLDER, 5, "Root folder");
+            popup.getMenu().add(0, MENU_ROOT_FOLDER, 5, Fonts.span(this, "Root folder"));
         }
-        popup.getMenu().add(0, MENU_REFRESH, 6, "Refresh");
-        popup.getMenu().add(0, MENU_SETTINGS, 7, "Settings");
+        popup.getMenu().add(0, MENU_REFRESH, 6, Fonts.span(this, "Refresh"));
+        popup.getMenu().add(0, MENU_SETTINGS, 7, Fonts.span(this, "Settings"));
         popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
@@ -1038,8 +1039,8 @@ public final class MainActivity extends Activity {
 
     private void showAddMenu() {
         PopupMenu popup = new PopupMenu(this, fab);
-        popup.getMenu().add(0, MENU_NEW_FOLDER, 0, "New folder");
-        popup.getMenu().add(0, MENU_NEW_FILE, 1, "New file");
+        popup.getMenu().add(0, MENU_NEW_FOLDER, 0, Fonts.span(this, "New folder"));
+        popup.getMenu().add(0, MENU_NEW_FILE, 1, Fonts.span(this, "New file"));
         popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
@@ -1089,10 +1090,10 @@ public final class MainActivity extends Activity {
         }
         PopupMenu popup = new PopupMenu(this, btnMoreSelection);
         if (selected.size() == 1) {
-            popup.getMenu().add(0, SELECT_MENU_RENAME, 0, "Rename");
+            popup.getMenu().add(0, SELECT_MENU_RENAME, 0, Fonts.span(this, "Rename"));
         }
-        popup.getMenu().add(0, SELECT_MENU_SHARE, 1, "Share");
-        popup.getMenu().add(0, SELECT_MENU_DETAILS, 2, "Details");
+        popup.getMenu().add(0, SELECT_MENU_SHARE, 1, Fonts.span(this, "Share"));
+        popup.getMenu().add(0, SELECT_MENU_DETAILS, 2, Fonts.span(this, "Details"));
         popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
@@ -1115,7 +1116,7 @@ public final class MainActivity extends Activity {
     }
 
     private void showSortDialog() {
-        new AlertDialog.Builder(this)
+        showDialog(new AlertDialog.Builder(this)
                 .setTitle("Sort by")
                 .setSingleChoiceItems(SORT_LABELS, prefs.sortMode(), new DialogInterface.OnClickListener() {
                     @Override
@@ -1125,8 +1126,7 @@ public final class MainActivity extends Activity {
                         applyFilterAndSort();
                     }
                 })
-                .setNegativeButton("Cancel", null)
-                .show();
+                .setNegativeButton("Cancel", null));
     }
 
     private void promptGoToPath() {
@@ -1265,7 +1265,7 @@ public final class MainActivity extends Activity {
         final EditText input = (EditText) content.findViewById(R.id.dialogInput);
         input.setText(initial);
         input.setSelection(0, input.getText().length());
-        new AlertDialog.Builder(this)
+        showDialog(new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setView(content)
                 .setPositiveButton(positive, new DialogInterface.OnClickListener() {
@@ -1274,8 +1274,7 @@ public final class MainActivity extends Activity {
                         handler.onInput(input.getText().toString());
                     }
                 })
-                .setNegativeButton("Cancel", null)
-                .show();
+                .setNegativeButton("Cancel", null));
     }
 
     // ------------------------------------------------------------------ details, share, open
@@ -1335,11 +1334,10 @@ public final class MainActivity extends Activity {
             builder.append(files).append(files == 1 ? " file, " : " files, ");
             builder.append(FileUtils.formatSize(total)).append(" in top-level files");
         }
-        new AlertDialog.Builder(this)
+        showDialog(new AlertDialog.Builder(this)
                 .setTitle("Details")
                 .setMessage(builder.toString())
-                .setPositiveButton("Close", null)
-                .show();
+                .setPositiveButton("Close", null));
     }
 
     private void shareSelected() {
@@ -1539,6 +1537,7 @@ public final class MainActivity extends Activity {
             dialog.setCancelable(false);
             dialog.setCanceledOnTouchOutside(false);
             dialog.show();
+            Fonts.apply(dialog);
             operationDialog = dialog;
         }
 
@@ -1606,12 +1605,18 @@ public final class MainActivity extends Activity {
     }
 
     // ------------------------------------------------------------------ small helpers
+    private AlertDialog showDialog(AlertDialog.Builder builder) {
+        AlertDialog dialog = builder.create();
+        dialog.show();
+        Fonts.apply(dialog);
+        return dialog;
+    }
+
     private void showAlert(String title, String message) {
-        new AlertDialog.Builder(this)
+        showDialog(new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setMessage(message)
-                .setPositiveButton("OK", null)
-                .show();
+                .setPositiveButton("OK", null));
     }
 
     private void toast(String message) {

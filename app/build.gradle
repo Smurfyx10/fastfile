@@ -20,8 +20,8 @@ android {
         applicationId 'com.fastfile.app'
         minSdk 14
         targetSdk 34
-        versionCode 4
-        versionName '1.1'
+        versionCode 5
+        versionName '1.1 Revision 2'
     }
 
     signingConfigs {

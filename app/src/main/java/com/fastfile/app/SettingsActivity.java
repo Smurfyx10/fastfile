@@ -27,6 +27,7 @@ public final class SettingsActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+        Fonts.apply(getWindow().getDecorView());
         prefs = new Prefs(this);
 
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() {

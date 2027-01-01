@@ -61,6 +61,7 @@ public final class FileAdapter extends BaseAdapter {
         ViewHolder holder;
         if (convertView == null) {
             convertView = inflater.inflate(R.layout.item_file, parent, false);
+            Fonts.apply(convertView);
             holder = new ViewHolder();
             holder.icon = (ImageView) convertView.findViewById(R.id.itemIcon);
             holder.name = (TextView) convertView.findViewById(R.id.itemName);
