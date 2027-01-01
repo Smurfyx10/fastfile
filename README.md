@@ -1,6 +1,6 @@
 # Fastfile 1.0
 
-Fastfile is a small, fast Android file explorer with a simple list interface. It is written in plain Java with no third-party libraries, no ads, no analytics, and no network permission.
+Fastfile is an ultra-light file explorer with no trash for Android 4.0+. It is written in plain Java with no third-party libraries, no ads, no analytics, and no network permission.
 
 <img src="docs/screenshot.png" alt="Fastfile file list on a Galaxy Note5" width="320">
 
