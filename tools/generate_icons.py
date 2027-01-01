@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the PNG icon set used by Fastfile. Launcher icons come from artwork/app-icon-900x900.png."""
+"""Draw the PNG icon set used by Fastfile. Launcher and brand icons come from artwork."""
 from pathlib import Path
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -9,6 +9,7 @@ RES = ROOT / "app" / "src" / "main" / "res"
 DENSITIES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 
 ARTWORK_ICON = ROOT / "artwork" / "app-icon-900x900.png"
+ARTWORK_BRAND = ROOT / "artwork" / "app-icon-transparent.png"
 # Square crop of the 900x900 artwork around the gold mark, with a small margin.
 LEGACY_ICON_CROP = (149, 148, 749, 748)
 
@@ -215,16 +216,19 @@ def type_glyph(kind):
 
 
 # ---------------------------------------------------------------- launcher / brand
-def logo_mark(d, k, with_background):
-    if with_background:
-        rounded(d, k, (6, 6, 102, 102), 23, fill=ACCENT)
-    white_soft = (255, 255, 255, 238)
-    rounded(d, k, (25, 35, 83, 66), 7, fill=white_soft)
-    d.polygon([(round(x * k), round(y * k)) for x, y in
-               [(25, 39), (46.5, 39), (53, 46), (25, 46)]], fill=white_soft)
-    rounded(d, k, (25, 45.5, 83, 82), 8, fill=WHITE)
-    bolt = [(59, 50), (46.5, 67.2), (55, 67.2), (50.5, 80.5), (68.5, 61.5), (59, 61.5), (64, 50)]
-    d.polygon([(round(x * k), round(y * k)) for x, y in bolt], fill=FOLDER)
+def render_brand_icon():
+    source = Image.open(ARTWORK_BRAND).convert("RGBA")
+    for density, scale in DENSITIES.items():
+        out_dir = RES / ("drawable-%s" % density)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        size = int(round(28 * scale))
+        factor = min(size / float(source.width), size / float(source.height))
+        width = max(1, int(round(source.width * factor)))
+        height = max(1, int(round(source.height * factor)))
+        canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        canvas.alpha_composite(source.resize((width, height), Image.LANCZOS),
+                               ((size - width) // 2, (size - height) // 2))
+        canvas.save(out_dir / "ic_brand.png")
 
 
 def render_launcher_icons():
@@ -263,6 +267,6 @@ for type_name in ("folder", "file", "image", "audio", "video", "archive", "text"
     render("ic_type_" + type_name, "drawable", 44, 44, type_glyph(type_name))
 
 render_launcher_icons()
-render("ic_brand", "drawable", 108, 28, lambda d, k: logo_mark(d, k, True))
+render_brand_icon()
 
 print("Fastfile icons generated in", RES)
