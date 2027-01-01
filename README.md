@@ -1,4 +1,6 @@
-# Fastfile 1.0
+<p align="center">
+  <img src="docs/wordmark.png" alt="Fastfile" width="520">
+</p>
 
 Fastfile is an ultra-light file explorer with no trash for Android 4.0+. It is written in plain Java with no third-party libraries, no ads, no analytics, and no network permission.
 
@@ -6,10 +8,10 @@ Fastfile is an ultra-light file explorer with no trash for Android 4.0+. It is w
 
 ## Install
 
-No prebuilt APK is included in this repository. Build the debug APK from source first (see **Build from source**), then install it with:
+Download [Fastfile.apk](https://github.com/Smurfyx10/fastfile/releases/latest/download/Fastfile.apk) from the latest GitHub release. Then install it with:
 
 ```
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r Fastfile.apk
 ```
 
 You can also copy the APK to the device and open it there. Android may ask you to allow installs from unknown apps.
@@ -64,7 +66,7 @@ Lint:
 ./gradlew lintDebug
 ```
 
-The launcher and file icons are PNGs drawn by `tools/generate_icons.py` (Python 3 and Pillow). They are already checked in as Android resources, so the icon script is not needed for a normal build.
+The launcher icons are generated from `artwork/app-icon-900x900.png`. The other PNG icons are drawn by `tools/generate_icons.py` (Python 3 and Pillow). The generated icons are already checked in as Android resources, so the scripts are not needed for a normal build.
 
 ## Project layout
 
@@ -79,7 +81,9 @@ app/src/main/java/com/fastfile/app/
   Prefs.java              Shared preferences
   FileItem.java           One listed item
 app/src/main/res/         Layouts, colors, strings, themes, generated icons
-tools/generate_icons.py   Source of the PNG icon set
+artwork/app-icon-900x900.png  Source image for launcher icons
+docs/                     README wordmark and phone screenshot
+tools/generate_icons.py   Generator for the action and file icons
 ```
 
 ## Compatibility
@@ -90,9 +94,9 @@ tools/generate_icons.py   Source of the PNG icon set
 
 ## Verification notes
 
-- The debug APK builds, and `lintDebug` reports warnings only.
+- The debug and release APKs build, and `lintDebug` reports warnings only.
 - On an Android 14 (API 34) emulator, these flows were checked: first-start permission screen, search, multi-select, select all, copy and move, paste, conflict choices, folder copy, self-copy guard, rename, delete, new folder and file, duplicate-name rejection, sorting, hidden files, open in Google Photos, share chooser, history, and Settings.
 - On a rooted Samsung Galaxy Note5 (Android 6.0.1), app launch, file listing, and root access were checked.
 - Root code was also checked on the host JVM against a simulated `su` that rejects `-c` and runs commands through its input stream. Both the `cp -R` path and the Android 4.x no-`cp` fallback path passed. The Settings switch and its unavailable-root fallback were checked on the emulator, whose stock `su` denies app UIDs.
 - Not yet checked on a physical Android 4.0 device.
-- The APK is debug-signed. A release signing key is not set up.
+- The APK is signed with the Android debug key. A private release signing key is not set up.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the small PNG icon set used by Fastfile. No third-party image assets."""
+"""Draw the PNG icon set used by Fastfile. Launcher icons come from artwork/app-icon-900x900.png."""
 from pathlib import Path
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -7,6 +7,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "app" / "src" / "main" / "res"
 DENSITIES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
+
+ARTWORK_ICON = ROOT / "artwork" / "app-icon-900x900.png"
+# Square crop of the 900x900 artwork around the gold mark, with a small margin.
+LEGACY_ICON_CROP = (149, 148, 749, 748)
 
 WHITE = (255, 255, 255, 255)
 ICON = (51, 65, 85, 255)
@@ -223,6 +227,18 @@ def logo_mark(d, k, with_background):
     d.polygon([(round(x * k), round(y * k)) for x, y in bolt], fill=FOLDER)
 
 
+def render_launcher_icons():
+    source = Image.open(ARTWORK_ICON).convert("RGB")
+    legacy = source.crop(LEGACY_ICON_CROP).convert("RGBA")
+    for density, scale in DENSITIES.items():
+        out_dir = RES / ("mipmap-%s" % density)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        legacy_px = int(round(48 * scale))
+        legacy.resize((legacy_px, legacy_px), Image.LANCZOS).save(out_dir / "ic_launcher.png")
+        adaptive_px = int(round(108 * scale))
+        source.resize((adaptive_px, adaptive_px), Image.LANCZOS).save(out_dir / "ic_launcher_foreground.png")
+
+
 def render_action(name, fn):
     render(name, "drawable", 24, 24, fn)
 
@@ -246,8 +262,7 @@ for action_name, action_fn in [
 for type_name in ("folder", "file", "image", "audio", "video", "archive", "text", "pdf", "apk"):
     render("ic_type_" + type_name, "drawable", 44, 44, type_glyph(type_name))
 
-render("ic_launcher", "mipmap", 108, 48, lambda d, k: logo_mark(d, k, True))
-render("ic_launcher_foreground", "mipmap", 108, 108, lambda d, k: logo_mark(d, k, False))
+render_launcher_icons()
 render("ic_brand", "drawable", 108, 28, lambda d, k: logo_mark(d, k, True))
 
 print("Fastfile icons generated in", RES)
